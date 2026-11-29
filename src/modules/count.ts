@@ -1,9 +1,9 @@
 /* eslint-disable no-restricted-syntax */
-import get from 'lodash/get';
-import { inRange } from '../helpers/operations';
-import { getStringBucketName } from '../helpers/strings';
-import { NumberBucket, CountResult } from '../models/CountResult';
-import { getAccessor, Iteratee } from './accesor';
+import { get } from 'lodash-es';
+import { inRange } from '../helpers/operations.ts';
+import { getStringBucketName } from '../helpers/strings.ts';
+import { CountResult, type NumberBucket } from '../models/CountResult.ts';
+import { getAccessor, type Iteratee } from './accesor.ts';
 
 /**
  * Count the amount of times a certain string or chain of strings appear in a collection

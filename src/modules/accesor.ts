@@ -1,5 +1,5 @@
 import is from '@sindresorhus/is';
-import get from 'lodash/get';
+import { get } from 'lodash-es';
 
 export type IterateeFunc<T, Y> = (d: T) => Y;
 

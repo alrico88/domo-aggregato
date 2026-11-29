@@ -1,19 +1,19 @@
 /* eslint-disable no-restricted-syntax */
 import is from '@sindresorhus/is';
-import { Except } from 'type-fest';
-import { inRange, Operations, performOperation } from '../helpers/operations';
-import { getStringBucketName } from '../helpers/strings';
-import { AggregationResult } from '../models/AggregationResult';
-import { BucketResult } from '../models/BucketResult';
-import { NumberBucket } from '../models/CountResult';
-import { IntermediateAggregationResult } from '../models/IntermediateAggregationResult';
-import { Iteratee, getAccessor } from './accesor';
+import type { Except } from 'type-fest';
+import { inRange, Operations, performOperation } from '../helpers/operations.ts';
+import { getStringBucketName } from '../helpers/strings.ts';
+import { AggregationResult } from '../models/AggregationResult.ts';
+import { BucketResult } from '../models/BucketResult.ts';
+import type { NumberBucket } from '../models/CountResult.ts';
+import { IntermediateAggregationResult } from '../models/IntermediateAggregationResult.ts';
+import { getAccessor, type Iteratee } from './accesor.ts';
 
 export interface AggregationOptions<T> {
-  keyGetter: Iteratee<T, string>,
-  valueGetter: Iteratee<T, number>,
-  eventsGetter?: Iteratee<T, number>
-  operation: Operations,
+  keyGetter: Iteratee<T, string>;
+  valueGetter: Iteratee<T, number>;
+  eventsGetter?: Iteratee<T, number>;
+  operation: Operations;
 }
 
 function performAggregation(

@@ -1,8 +1,8 @@
 export interface NumberBucket {
-  id: string,
-  from: number,
-  to: number,
-  [key: string]: any,
+  id: string;
+  from: number;
+  to: number;
+  [key: string]: any;
 }
 
 export class CountResult {

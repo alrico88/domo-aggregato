@@ -1,7 +1,13 @@
 import {
-  calcSum, calcMax, calcMin, calcMean, calcWeightedMean, calcMedian, calcWeightedMedian,
+  calcSum,
+  calcMax,
+  calcMin,
+  calcMean,
+  calcWeightedMean,
+  calcMedian,
+  calcWeightedMedian,
 } from 'math-helper-functions';
-import { BucketResult } from '../models/BucketResult';
+import { BucketResult } from '../models/BucketResult.ts';
 
 export function inRange(n: number, from: number, to: number): boolean {
   return n >= from && n <= to;
