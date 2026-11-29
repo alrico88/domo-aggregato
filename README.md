@@ -14,28 +14,26 @@ Using yarn:
 
 ## Usage
 
-Using CommonJS
+This package is ESM-only.
 
 ```javascript
-const { countByStringBuckets } = require('domo-aggregato');
+import { countByStringBuckets } from 'domo-aggregato';
 
 const stringArray = [
   {
-    prop: 'A'
+    prop: 'A',
   },
   {
-    prop: 'B'
+    prop: 'B',
   },
   {
-    prop: 'C'
+    prop: 'C',
   },
-]
+];
 
 // Count items where 'prop' property is either A or B
-countByStringBuckets(stringArray, [['A', 'B']], 'prop') // {result: 2, rest: 1}
+countByStringBuckets(stringArray, [['A', 'B']], 'prop'); // {result: 2, rest: 1}
 ```
-
-Using imports
 
 ```javascript
 import { aggregateByNumberBuckets, Operations } from 'domo-aggregato';
@@ -65,13 +63,13 @@ const numArray = [
   {
     someProp: 'A',
     val: 100,
-  }
+  },
 ];
 
 aggregateByNumberBuckets(numArray, buckets, {
   valueGetter: 'val',
   operation: Operations.SUM,
-}) // { result: {'Less than 10': { value: 10, events: 2 }, 'Between 11 and 20': { value: 0, events: 0 } }, rest: { value: 100, events: 1 } }
+}); // { result: {'Less than 10': { value: 10, events: 2 }, 'Between 11 and 20': { value: 0, events: 0 } }, rest: { value: 100, events: 1 } }
 ```
 
 ## Documentation

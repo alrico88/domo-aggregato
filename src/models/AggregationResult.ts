@@ -1,4 +1,4 @@
-import { BucketResult } from './BucketResult';
+import { BucketResult } from './BucketResult.js';
 
 export class AggregationResult {
   public results: Record<string, BucketResult>;

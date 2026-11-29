@@ -1,12 +1,14 @@
+import { describe, expect, it } from 'vite-plus/test';
+
 import {
   aggregateByNumberBuckets,
   aggregateByStringBuckets,
   BucketResult,
   countByNumberBuckets,
   countByStringBuckets,
-  NumberBucket,
   Operations,
-} from '../src/index';
+} from '../src/index.ts';
+import type { NumberBucket } from '../src/index.ts';
 
 const stringArray = [
   {
@@ -77,7 +79,9 @@ describe('Test string counting methods', () => {
   });
 
   it('Should count grouped strings correctly', () => {
-    expect(countByStringBuckets(stringArray, [['A', 'B']], 'prop').result).toStrictEqual({ 'A, B': 3 });
+    expect(countByStringBuckets(stringArray, [['A', 'B']], 'prop').result).toStrictEqual({
+      'A, B': 3,
+    });
   });
 
   it('Should return 0 if no rest', () => {
@@ -101,31 +105,37 @@ describe('Test number counting methods', () => {
 
 describe('Test string aggregations', () => {
   it('Should perform operations correctly', () => {
-    expect(aggregateByStringBuckets(stringArray, [['A']], {
-      keyGetter: 'prop',
-      valueGetter: 'value',
-      eventsGetter: 'events',
-      operation: Operations.SUM,
-    }).results).toStrictEqual({ A: new BucketResult(3, 10) });
+    expect(
+      aggregateByStringBuckets(stringArray, [['A']], {
+        keyGetter: 'prop',
+        valueGetter: 'value',
+        eventsGetter: 'events',
+        operation: Operations.SUM,
+      }).results,
+    ).toStrictEqual({ A: new BucketResult(3, 10) });
   });
 
   it('Should calculate rest correctly', () => {
-    expect(aggregateByStringBuckets(stringArray, [['A']], {
-      keyGetter: 'prop',
-      valueGetter: 'value',
-      eventsGetter: 'events',
-      operation: Operations.MAX,
-    }).rest).toStrictEqual(new BucketResult(1, 5));
+    expect(
+      aggregateByStringBuckets(stringArray, [['A']], {
+        keyGetter: 'prop',
+        valueGetter: 'value',
+        eventsGetter: 'events',
+        operation: Operations.MAX,
+      }).rest,
+    ).toStrictEqual(new BucketResult(1, 5));
   });
 });
 
 describe('Test number aggregations', () => {
   it('Should perform operations correctly', () => {
-    expect(aggregateByNumberBuckets(numberArray, numBuckets, {
-      valueGetter: 'value',
-      eventsGetter: 'events',
-      operation: Operations.SUM,
-    }).results).toStrictEqual({
+    expect(
+      aggregateByNumberBuckets(numberArray, numBuckets, {
+        valueGetter: 'value',
+        eventsGetter: 'events',
+        operation: Operations.SUM,
+      }).results,
+    ).toStrictEqual({
       First: new BucketResult(4, 2),
       Second: new BucketResult(11, 6),
       Third: new BucketResult(0, 0),
@@ -133,10 +143,12 @@ describe('Test number aggregations', () => {
   });
 
   it('Should calculate rest correctly', () => {
-    expect(aggregateByNumberBuckets(numberArray, numBuckets, {
-      valueGetter: 'value',
-      eventsGetter: 'events',
-      operation: Operations.MAX,
-    }).rest).toStrictEqual(new BucketResult(0, 0));
+    expect(
+      aggregateByNumberBuckets(numberArray, numBuckets, {
+        valueGetter: 'value',
+        eventsGetter: 'events',
+        operation: Operations.MAX,
+      }).rest,
+    ).toStrictEqual(new BucketResult(0, 0));
   });
 });

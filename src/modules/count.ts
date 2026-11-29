@@ -1,9 +1,11 @@
 /* eslint-disable no-restricted-syntax */
-import get from 'lodash/get';
-import { inRange } from '../helpers/operations';
-import { getStringBucketName } from '../helpers/strings';
-import { NumberBucket, CountResult } from '../models/CountResult';
-import { getAccessor, Iteratee } from './accesor';
+import { get } from 'lodash-es';
+import { inRange } from '../helpers/operations.js';
+import { getStringBucketName } from '../helpers/strings.js';
+import { CountResult } from '../models/CountResult.js';
+import type { NumberBucket } from '../models/CountResult.js';
+import { getAccessor } from './accesor.js';
+import type { Iteratee } from './accesor.js';
 
 /**
  * Count the amount of times a certain string or chain of strings appear in a collection

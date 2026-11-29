@@ -2,55 +2,65 @@
   "name": "domo-aggregato",
   "version": "0.3.0",
   "description": "Count or aggregate arrays by string or number buckets",
-  "source": "src/index.ts",
-  "main": "./dist/index.js",
-  "module": "./dist/index.umd.js",
-  "typings": "./dist/index.d.ts",
-  "scripts": {
-    "build": "microbundle",
-    "dev": "microbundle watch",
-    "test": "jest",
-    "docs": "typedoc src/index.ts --readme README.md --gitRevision master",
-    "prepublish": "pnpm run build"
+  "keywords": [
+    "aggregate",
+    "aggregation",
+    "buckets",
+    "count",
+    "group"
+  ],
+  "homepage": "https://github.com/alrico88/domo-aggregato#readme",
+  "bugs": {
+    "url": "https://github.com/alrico88/domo-aggregato/issues"
   },
-  "sideEffects": false,
+  "license": "MIT",
+  "author": "Alberto Rico",
   "repository": {
     "type": "git",
-    "url": "https://github.com/alrico88/domo-aggregato"
+    "url": "git+https://github.com/alrico88/domo-aggregato.git"
   },
-  "keywords": [
-    "change",
-    "this",
-    "tags"
-  ],
   "files": [
-    "src",
     "dist"
   ],
-  "author": "Alberto Rico",
-  "license": "MIT",
-  "devDependencies": {
-    "@types/jest": "^27.0.1",
-    "@types/lodash": "^4.14.173",
-    "@types/uuid": "^8.3.1",
-    "@typescript-eslint/eslint-plugin": "^4.31.1",
-    "@typescript-eslint/parser": "^4.31.1",
-    "eslint": "^7.32.0",
-    "eslint-config-airbnb-base": "^14.2.1",
-    "eslint-config-airbnb-typescript": "^14.0.0",
-    "eslint-plugin-import": "^2.24.2",
-    "jest": "^27.2.0",
-    "microbundle": "^0.13.3",
-    "ts-jest": "^27.0.5",
-    "tslib": "^2.3.1",
-    "typedoc": "^0.22.3",
-    "typedoc-plugin-markdown": "^3.11.0"
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "coverage": "vp test run --coverage",
+    "check": "vp check",
+    "docs": "typedoc src/index.ts --plugin typedoc-plugin-markdown --readme README.md --gitRevision master --out docs",
+    "prepublishOnly": "vp run build",
+    "prepare": "vp config"
   },
   "dependencies": {
-    "@sindresorhus/is": "^4.2.0",
-    "lodash": "^4.17.21",
-    "math-helper-functions": "^2.1.0",
-    "type-fest": "^2.3.4",
-    "uuid": "^8.3.2"
-  }
+    "@sindresorhus/is": "^8.1.0",
+    "lodash-es": "^4.18.1",
+    "math-helper-functions": "^4.0.0",
+    "type-fest": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "^4.17.12",
+    "@types/node": "^26.6.11",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@vitest/coverage-v8": "5.1.1",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
+    "typescript": "^6.0.3",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vitest": "5.1.1"
+  },
+  "packageManager": "bun@1.4.5"
 }
