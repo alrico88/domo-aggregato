@@ -7,7 +7,7 @@ import {
   calcMedian,
   calcWeightedMedian,
 } from 'math-helper-functions';
-import { BucketResult } from '../models/BucketResult.js';
+import { BucketResult } from '../models/BucketResult.ts';
 
 export function inRange(n: number, from: number, to: number): boolean {
   return n >= from && n <= to;

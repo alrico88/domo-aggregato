@@ -1,4 +1,4 @@
-import { AggregationResult } from '../models/AggregationResult.js';
+import { AggregationResult } from '../models/AggregationResult.ts';
 
 export interface AggregationResultAsArrayItem {
   bucket: string;

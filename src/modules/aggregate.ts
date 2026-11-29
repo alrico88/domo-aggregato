@@ -1,14 +1,13 @@
 /* eslint-disable no-restricted-syntax */
 import is from '@sindresorhus/is';
 import type { Except } from 'type-fest';
-import { inRange, Operations, performOperation } from '../helpers/operations.js';
-import { getStringBucketName } from '../helpers/strings.js';
-import { AggregationResult } from '../models/AggregationResult.js';
-import { BucketResult } from '../models/BucketResult.js';
-import type { NumberBucket } from '../models/CountResult.js';
-import { IntermediateAggregationResult } from '../models/IntermediateAggregationResult.js';
-import { getAccessor } from './accesor.js';
-import type { Iteratee } from './accesor.js';
+import { inRange, Operations, performOperation } from '../helpers/operations.ts';
+import { getStringBucketName } from '../helpers/strings.ts';
+import { AggregationResult } from '../models/AggregationResult.ts';
+import { BucketResult } from '../models/BucketResult.ts';
+import type { NumberBucket } from '../models/CountResult.ts';
+import { IntermediateAggregationResult } from '../models/IntermediateAggregationResult.ts';
+import { getAccessor, type Iteratee } from './accesor.ts';
 
 export interface AggregationOptions<T> {
   keyGetter: Iteratee<T, string>;
